@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers @ CleverTap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root {
+  --orange: #FF4718;
+  --lime: #D4FF00;
+  --dark: #080808;
+  --card: #101010;
+  --border: #1f1f1f;
+  --muted: #555;
+  --white: #F2F2ED;
+  --violet: #8B5CF6;
+}
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+a { text-decoration: none; color: inherit; }
+
+/* CURSOR */
+#cur { position:fixed; width:10px; height:10px; background:var(--lime); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:exclusion; transition:width .25s,height .25s; }
+#cur-trail { position:fixed; width:40px; height:40px; border:1.5px solid rgba(212,255,0,.35); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding:18px 52px;
+  display:flex; align-items:center; justify-content:space-between;
+  backdrop-filter:blur(24px) saturate(1.6);
+  background:rgba(8,8,8,.75);
+  border-bottom:1px solid var(--border);
+}
+.logo { display:flex; align-items:center; }
+.logo svg { height:28px; width:auto; }
+.nav-links { display:flex; gap:28px; align-items:center; }
+.nav-links a { font-size:13.5px; color:var(--muted); font-weight:500; transition:color .2s; }
+.nav-links a:hover { color:var(--white); }
+.nav-pill { background:var(--lime); color:#000 !important; font-weight:700 !important; padding:9px 20px; border-radius:100px; font-size:13px !important; }
+
+/* HERO */
+.hero {
+  position:relative; min-height:100vh;
+  display:grid; grid-template-columns:1fr 1fr;
+  overflow:hidden;
+}
+#heroCanvas { position:absolute; inset:0; width:100%; height:100%; opacity:.5; }
+.hero-left {
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:140px 72px 80px;
+}
+.hero-right {
+  position:relative; z-index:2;
+  display:flex; align-items:center; justify-content:center;
+  padding:140px 48px 80px 24px;
+}
+.badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,71,24,.1); border:1px solid rgba(255,71,24,.3);
+  color:var(--orange); padding:5px 14px 5px 10px;
+  border-radius:100px; font-size:11.5px; font-weight:600;
+  letter-spacing:.08em; text-transform:uppercase; margin-bottom:36px;
+  width:fit-content;
+}
+.badge-dot { width:7px; height:7px; background:var(--orange); border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.6);opacity:.4} }
+
+.hero-h1 {
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(54px,6.5vw,96px);
+  font-weight:800;
+  line-height:.92;
+  letter-spacing:-4px;
+  margin-bottom:30px;
+}
+.h1-lime { color:var(--lime); }
+.h1-outline { -webkit-text-stroke:2px var(--white); color:transparent; }
+
+.hero-body { font-size:16.5px; color:#888; max-width:400px; margin-bottom:48px; line-height:1.75; }
+
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.btn-mag {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 32px; border-radius:100px;
+  font-family:'Instrument Sans',sans-serif; font-size:14.5px; font-weight:600;
+  transition:box-shadow .3s;
+  position:relative;
+}
+.btn-mag.solid { background:var(--orange); color:#fff; }
+.btn-mag.solid:hover { box-shadow:0 16px 48px rgba(255,71,24,.45); }
+.btn-mag.outline { border:1.5px solid var(--border); color:var(--white); }
+.btn-mag.outline:hover { border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.04); }
+.btn-icon { font-size:16px; transition:transform .25s; display:inline-block; }
+.btn-mag:hover .btn-icon { transform:translateX(5px); }
+
+/* STAT CARDS */
+.stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; width:100%; max-width:460px; }
+.stat-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:22px; padding:28px;
+  position:relative; overflow:hidden;
+  transition:border-color .3s, transform .4s cubic-bezier(.16,1,.3,1);
+  will-change:transform;
+}
+.stat-card:hover { border-color:rgba(255,255,255,.12); }
+.stat-card .blob { position:absolute; width:100px; height:100px; border-radius:50%; filter:blur(40px); opacity:.3; top:-20px; right:-20px; pointer-events:none; }
+.stat-n { font-family:'Bricolage Grotesque',sans-serif; font-size:46px; font-weight:800; line-height:1; margin-bottom:6px; letter-spacing:-2px; }
+.stat-l { font-size:12.5px; color:#666; line-height:1.45; }
+.stat-card:nth-child(1) .stat-n { color:var(--lime); }
+.stat-card:nth-child(1) .blob { background:var(--lime); }
+.stat-card:nth-child(2) .stat-n { color:var(--orange); }
+.stat-card:nth-child(2) .blob { background:var(--orange); }
+.stat-card:nth-child(3) .stat-n { color:#FF2D78; }
+.stat-card:nth-child(3) .blob { background:#FF2D78; }
+.stat-card:nth-child(4) .stat-n { color:var(--violet); }
+.stat-card:nth-child(4) .blob { background:var(--violet); }
+
+/* MARQUEE */
+.ticker { border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--card); padding:14px 0; overflow:hidden; }
+.ticker-inner { display:flex; animation:tick 30s linear infinite; width:max-content; }
+.ticker:hover .ticker-inner { animation-play-state:paused; }
+@keyframes tick { to { transform:translateX(-50%); } }
+.tick-item {
+  display:flex; align-items:center; gap:14px;
+  padding:0 32px;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:12px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; color:#444;
+  white-space:nowrap; border-right:1px solid var(--border);
+  transition:color .2s;
+}
+.ticker:hover .tick-item { color:#777; }
+.tick-sep { color:var(--orange); }
+
+/* SECTIONS */
+.wrap { max-width:1380px; margin:0 auto; padding:0 64px; }
+.section { padding:110px 0; }
+.sec-label { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); font-weight:700; margin-bottom:18px; }
+.sec-title { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(38px,4.2vw,60px); font-weight:800; letter-spacing:-2.5px; line-height:1.02; margin-bottom:18px; }
+.sec-body { font-size:16px; color:#777; max-width:500px; line-height:1.75; }
+
+/* VALUES */
+.values-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--border); border-radius:24px; overflow:hidden; margin-top:72px; }
+.val-card {
+  background:var(--card); padding:40px 34px;
+  position:relative; overflow:hidden;
+  border-right:1px solid var(--border); border-bottom:1px solid var(--border);
+  transition:background .3s;
+}
+.val-card:nth-child(3n) { border-right:none; }
+.val-card:nth-child(4),.val-card:nth-child(5),.val-card:nth-child(6) { border-bottom:none; }
+.val-card:hover { background:#131313; }
+.val-glyph {
+  position:absolute; right:20px; top:14px;
+  font-family:'Bricolage Grotesque',sans-serif; font-size:64px; font-weight:800;
+  color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.05);
+  line-height:1; transition:all .3s; pointer-events:none;
+}
+.val-card:hover .val-glyph { -webkit-text-stroke-color:rgba(255,71,24,.2); }
+.val-ico {
+  width:46px; height:46px; border-radius:14px;
+  background:rgba(255,71,24,.08); border:1px solid rgba(255,71,24,.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:21px; margin-bottom:22px;
+  transition:background .3s, transform .3s;
+}
+.val-card:hover .val-ico { background:rgba(255,71,24,.15); transform:scale(1.08) rotate(-4deg); }
+.val-title { font-family:'Bricolage Grotesque',sans-serif; font-size:18px; font-weight:700; margin-bottom:10px; letter-spacing:-.3px; }
+.val-desc { font-size:13.5px; color:#777; line-height:1.65; }
+.val-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--orange),var(--lime)); transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.16,1,.3,1); }
+.val-card:hover::after { transform:scaleX(1); }
+
+/* PERKS */
+.perks-band { background:var(--card); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.perks-scroll { display:flex; gap:18px; overflow-x:auto; padding:48px 0 20px; scrollbar-width:none; -ms-overflow-style:none; }
+.perks-scroll::-webkit-scrollbar { display:none; }
+.perk-card {
+  min-width:240px; flex-shrink:0;
+  background:var(--dark); border:1px solid var(--border);
+  border-radius:20px; padding:30px 26px;
+  transition:transform .3s, border-color .3s;
+}
+.perk-card:hover { transform:translateY(-8px) scale(1.02); border-color:rgba(212,255,0,.3); }
+.perk-ico { font-size:34px; margin-bottom:18px; display:block; }
+.perk-t { font-family:'Bricolage Grotesque',sans-serif; font-size:16px; font-weight:700; margin-bottom:8px; }
+.perk-d { font-size:13px; color:#666; line-height:1.65; }
+
+/* QUIZ */
+.quiz-wrap {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:28px; padding:52px 56px; margin-top:72px; position:relative; overflow:hidden;
+}
+.quiz-wrap::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 50%,rgba(212,255,0,.04) 0%,transparent 60%); pointer-events:none; }
+.quiz-title { font-family:'Bricolage Grotesque',sans-serif; font-size:28px; font-weight:800; letter-spacing:-1px; margin-bottom:8px; }
+.quiz-sub { font-size:14px; color:#666; margin-bottom:36px; }
+.quiz-options { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:32px; }
+.q-opt {
+  padding:12px 22px; border-radius:100px;
+  border:1.5px solid var(--border); background:transparent;
+  font-family:'Instrument Sans',sans-serif; font-size:13.5px; font-weight:500;
+  color:#888; transition:all .2s;
+}
+.q-opt:hover { border-color:#444; color:var(--white); }
+.q-opt.selected { background:var(--orange); border-color:var(--orange); color:#fff; }
+.quiz-result { display:none; background:rgba(212,255,0,.05); border:1px solid rgba(212,255,0,.2); border-radius:16px; padding:24px 28px; }
+.quiz-result.show { display:block; animation:fadeUp .4s ease both; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.qr-label { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--lime); font-weight:700; margin-bottom:8px; }
+.qr-role { font-family:'Bricolage Grotesque',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.5px; }
+.qr-desc { font-size:13.5px; color:#888; margin-top:8px; line-height:1.6; }
+.quiz-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 28px; border-radius:100px; background:var(--lime); color:#000; font-family:'Instrument Sans',sans-serif; font-size:13.5px; font-weight:700; border:none; transition:all .25s; margin-top:20px; }
+.quiz-btn:hover { transform:scale(1.04); box-shadow:0 8px 28px rgba(212,255,0,.3); }
+.quiz-progress { display:flex; gap:8px; margin-bottom:28px; }
+.quiz-step { height:3px; flex:1; background:var(--border); border-radius:2px; transition:background .4s; }
+.quiz-step.done { background:var(--orange); }
+
+/* ROLES */
+.filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin:48px 0 28px; }
+.f-btn { padding:9px 22px; border-radius:100px; border:1.5px solid var(--border); background:transparent; color:#777; font-family:'Instrument Sans',sans-serif; font-size:13px; font-weight:500; transition:all .2s; }
+.f-btn:hover { border-color:#444; color:var(--white); }
+.f-btn.on { background:var(--orange); border-color:var(--orange); color:#fff; }
+.roles-list { display:flex; flex-direction:column; gap:10px; }
+.role-row {
+  background:var(--card); border:1.5px solid var(--border);
+  border-radius:16px; padding:26px 32px;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:all .25s;
+  animation:rowIn .4s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes rowIn { from{opacity:0;transform:translateX(-12px)} to{opacity:1;transform:translateX(0)} }
+.role-row:hover { border-color:rgba(255,71,24,.35); background:#121212; transform:translateX(6px); }
+.role-t { font-family:'Bricolage Grotesque',sans-serif; font-size:18px; font-weight:700; letter-spacing:-.3px; margin-bottom:9px; }
+.role-chips { display:flex; gap:8px; flex-wrap:wrap; }
+.chip { font-size:11.5px; padding:3px 12px; border-radius:100px; font-weight:600; }
+.chip-dept { background:rgba(255,71,24,.1); color:var(--orange); }
+.chip-loc { background:rgba(212,255,0,.07); color:var(--lime); }
+.chip-type { background:rgba(255,255,255,.05); color:#666; }
+.role-arr { width:42px; height:42px; border-radius:50%; border:1.5px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; transition:all .25s; }
+.role-row:hover .role-arr { background:var(--orange); border-color:var(--orange); transform:rotate(-45deg); }
+
+/* BENTO */
+.bento { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:72px; }
+.b-card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:36px 32px; position:relative; overflow:hidden; transition:transform .3s; }
+.b-card:hover { transform:scale(1.015); }
+.b-card.wide { grid-column:span 2; }
+.b-card h3 { font-family:'Bricolage Grotesque',sans-serif; font-size:21px; font-weight:800; letter-spacing:-.5px; margin-bottom:12px; }
+.b-card p { font-size:13.5px; color:#777; line-height:1.7; }
+.b-ghost { position:absolute; bottom:-12px; right:-8px; font-family:'Bricolage Grotesque',sans-serif; font-size:76px; font-weight:800; -webkit-text-stroke:1px rgba(255,255,255,.04); color:transparent; line-height:1; pointer-events:none; }
+.b-bignum { font-family:'Bricolage Grotesque',sans-serif; font-size:72px; font-weight:800; line-height:1; letter-spacing:-3px; }
+.tag-cloud { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+.t-tag { font-size:12px; padding:5px 14px; border-radius:100px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07); color:#bbb; font-weight:500; }
+
+/* CTA */
+.cta-band { text-align:center; padding:130px 64px; position:relative; overflow:hidden; background:linear-gradient(180deg,var(--dark) 0%,#0c0c08 100%); }
+.cta-glow { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 60%,rgba(212,255,0,.06) 0%,transparent 65%); pointer-events:none; }
+.cta-band .sec-title { font-size:clamp(46px,5.5vw,80px); max-width:900px; margin:0 auto 20px; }
+.cta-band .sec-body { margin:0 auto 52px; }
+.cta-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+/* FOOTER */
+footer { border-top:1px solid var(--border); padding:28px 64px; display:flex; align-items:center; justify-content:space-between; background:var(--card); }
+footer p { font-size:13px; color:#444; }
+.f-links { display:flex; gap:24px; }
+.f-links a { font-size:13px; color:#444; transition:color .2s; }
+.f-links a:hover { color:var(--white); }
+
+/* SCROLL REVEAL */
+.sr { opacity:0; transform:translateY(36px); transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+.sr.in { opacity:1; transform:none; }
+.sr.d1 { transition-delay:.1s; } .sr.d2 { transition-delay:.2s; } .sr.d3 { transition-delay:.3s; }
+
+/* PROGRESS */
+#progress { position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--orange),var(--lime)); z-index:999; width:0%; transition:width .1s; }
+
+@media(max-width:900px){
+  nav { padding:16px 20px; }
+  .nav-links { display:none; }
+  .hero { grid-template-columns:1fr; }
+  .hero-left { padding:100px 24px 48px; }
+  .hero-right { display:none; }
+  .wrap { padding:0 24px; }
+  .section { padding:72px 0; }
+  .values-grid { grid-template-columns:1fr 1fr; }
+  .bento { grid-template-columns:1fr; }
+  .b-card.wide { grid-column:span 1; }
+  .quiz-wrap { padding:32px 24px; }
+  footer { flex-direction:column; gap:12px; padding:20px; text-align:center; }
+  .cta-band { padding:80px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="cur"></div>
+<div id="cur-trail"></div>
+
+<nav>
+  <a href="#" class="logo" aria-label="CleverTap">
+    <!-- CleverTap logo SVG — red arc mark + wordmark -->
+    <svg viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:28px;width:auto">
+      <!-- Arc mark: thick C arc open on right, tapered at both ends like a brushstroke -->
+      <path d="M19 2C10.7 2 4 8.7 4 17C4 25.3 10.7 32 19 32L19 28.5C12.7 28.5 7.5 23.3 7.5 17C7.5 10.7 12.7 5.5 19 5.5L19 2Z" fill="#E8423A"/>
+      <!-- Top taper: pointed end -->
+      <path d="M19 2L19 5.5C20.5 5.5 21.9 5.7 23.2 6.1L24.5 2.8C22.8 2.3 21 2 19 2Z" fill="#E8423A"/>
+      <!-- Bottom taper: pointed end -->
+      <path d="M19 32L19 28.5C20.5 28.5 21.9 28.3 23.2 27.9L24.5 31.2C22.8 31.7 21 32 19 32Z" fill="#E8423A"/>
+      <!-- CleverTap wordmark -->
+      <text x="34" y="25.5" font-family="'Bricolage Grotesque','Arial Black',sans-serif" font-weight="800" font-size="18.5" fill="#F2F2ED" letter-spacing="-0.2">CleverTap</text>
+    </svg>
+  </a>
+  <div class="nav-links">
+    <a href="#values">Values</a>
+    <a href="#perks">Perks</a>
+    <a href="#quiz">Find Your Role</a>
+    <a href="#roles">Open Roles</a>
+    <a href="#roles" class="nav-pill">Apply Now ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-left">
+    <div class="badge"><span class="badge-dot"></span>We're hiring globally</div>
+    <h1 class="hero-h1">
+      <span class="h1-lime">Build</span><br>
+      <span class="h1-outline">things</span><br>
+      that <span style="color:var(--orange)">hit.</span>
+    </h1>
+    <p class="hero-body">Join 700+ builders shipping products that reach 5 billion people every month. Real ownership. Real scale. Zero fluff.</p>
+    <div class="hero-btns">
+      <a href="#roles" class="btn-mag solid" data-mag>See open roles <span class="btn-icon">→</span></a>
+      <a href="#quiz" class="btn-mag outline" data-mag>Find my fit <span class="btn-icon">✦</span></a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card" data-tilt>
+        <div class="blob"></div>
+        <div class="stat-n"><span class="count-num" data-target="5">0</span>Bn</div>
+        <div class="stat-l">Users engaged every month</div>
+      </div>
+      <div class="stat-card" data-tilt>
+        <div class="blob"></div>
+        <div class="stat-n"><span class="count-num" data-target="17">0</span>Bn</div>
+        <div class="stat-l">User interactions per day</div>
+      </div>
+      <div class="stat-card" data-tilt>
+        <div class="blob"></div>
+        <div class="stat-n"><span class="count-num" data-target="24">0</span>Bn</div>
+        <div class="stat-l">Notifications sent daily</div>
+      </div>
+      <div class="stat-card" data-tilt>
+        <div class="blob"></div>
+        <div class="stat-n"><span class="count-num" data-target="11">0</span></div>
+        <div class="stat-l">Technology patents awarded</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- VALUES -->
+<div class="section" id="values">
+  <div class="wrap">
+    <div class="sec-label sr">P.I.L.O.T.S. Framework</div>
+    <h2 class="sec-title sr d1">Six rules we <span style="color:var(--lime)">actually</span> live by.</h2>
+    <p class="sec-body sr d2">Not poster-on-the-wall stuff. Principles that shape every decision, hire, and product shipped.</p>
+    <div class="values-grid sr d3">
+      <div class="val-card"><div class="val-glyph">P</div><div class="val-ico">🧭</div><div class="val-title">Act from First Principles</div><div class="val-desc">Challenge assumptions. Build solutions from scratch, not from templates or what the competition does.</div></div>
+      <div class="val-card"><div class="val-glyph">I</div><div class="val-ico">⚡</div><div class="val-title">Be Urgent, Take Initiative</div><div class="val-desc">Move fast with intent. See a gap? Fill it. We celebrate people who don't wait to be asked.</div></div>
+      <div class="val-card"><div class="val-glyph">L</div><div class="val-ico">📚</div><div class="val-title">Be Humble, Seek to Learn</div><div class="val-desc">Stay curious always. Great ideas come from every corner of the org — your job is to find them.</div></div>
+      <div class="val-card"><div class="val-glyph">O</div><div class="val-ico">🎯</div><div class="val-title">Take Ownership of Outcomes</div><div class="val-desc">You don't hand off and disappear. You ship, measure, and own the result end-to-end.</div></div>
+      <div class="val-card"><div class="val-glyph">T</div><div class="val-ico">🤝</div><div class="val-title">We Achieve Together</div><div class="val-desc">Individual brilliance multiplied by team support. Your win is our win — egos stay at the door.</div></div>
+      <div class="val-card"><div class="val-glyph">S</div><div class="val-ico">🗣️</div><div class="val-title">Speak Up, Then Commit</div><div class="val-desc">Say what you think. Debate hard, stay honest. Once the call is made, we move as one.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PERKS -->
+<div class="perks-band" id="perks">
+  <div class="wrap section">
+    <div class="sec-label sr">Why CTzens stay</div>
+    <h2 class="sec-title sr d1">Perks that <span style="color:var(--lime)">actually</span> slap.</h2>
+    <p class="sec-body sr d2">We invest in you — not just in the job description, but for real.</p>
+    <div class="perks-scroll sr d3">
+      <div class="perk-card" data-tilt><span class="perk-ico">💰</span><div class="perk-t">Competitive Pay</div><div class="perk-d">Benchmarked to market with equity upside. We reward impact, not tenure.</div></div>
+      <div class="perk-card" data-tilt><span class="perk-ico">🌍</span><div class="perk-t">Flexible Work</div><div class="perk-d">Hybrid and remote options. We care about what you ship, not where you sit.</div></div>
+      <div class="perk-card" data-tilt><span class="perk-ico">🚀</span><div class="perk-t">Fast-Track Growth</div><div class="perk-d">Promotions on merit, multiple times a year. Your track record speaks louder than tenure.</div></div>
+      <div class="perk-card" data-tilt><span class="perk-ico">🧠</span><div class="perk-t">Learning Budget</div><div class="perk-d">Annual stipend for courses, books, conferences — whatever makes you 10% sharper.</div></div>
+      <div class="perk-card" data-tilt><span class="perk-ico">🏥</span><div class="perk-t">Full Health Cover</div><div class="perk-d">Medical, dental, vision. Mental health support included — no asterisks, no fine print.</div></div>
+      <div class="perk-card" data-tilt><span class="perk-ico">✈️</span><div class="perk-t">Global Offsites</div><div class="perk-d">Annual company-wide meetups. We believe Slack can't replace in-person energy.</div></div>
+      <div class="perk-card" data-tilt><span class="perk-ico">🍕</span><div class="perk-t">Catered Meals</div><div class="perk-d">Breakfast, lunch, snacks at the office. Fuel your best work without thinking about food.</div></div>
+      <div class="perk-card" data-tilt><span class="perk-ico">🎯</span><div class="perk-t">Real Ownership</div><div class="perk-d">Code in prod within weeks. No fake projects — your work ships fast and ships big.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+  <div class="wrap">
+    <div class="sec-label sr">Interactive</div>
+    <h2 class="sec-title sr d1">Find your <span style="color:var(--orange)">perfect fit.</span></h2>
+    <p class="sec-body sr d2">Two quick questions. We'll match you to the team that vibes with how you work.</p>
+    <div class="quiz-wrap sr d3">
+      <div class="quiz-progress">
+        <div class="quiz-step done" id="step1"></div>
+        <div class="quiz-step" id="step2"></div>
+      </div>
+      <div id="q1Block">
+        <div class="quiz-title">What gets you out of bed in the morning?</div>
+        <div class="quiz-sub">Pick what resonates most.</div>
+        <div class="quiz-options" id="q1opts">
+          <button class="q-opt" data-val="eng">Solving hard technical problems</button>
+          <button class="q-opt" data-val="design">Making things beautiful and intuitive</button>
+          <button class="q-opt" data-val="product">Defining what gets built and why</button>
+          <button class="q-opt" data-val="gtm">Connecting great products to people</button>
+          <button class="q-opt" data-val="data">Finding signals hiding in data</button>
+        </div>
+      </div>
+      <div id="q2Block" style="display:none">
+        <div class="quiz-title">How do you like to work?</div>
+        <div class="quiz-sub">There's no wrong answer.</div>
+        <div class="quiz-options" id="q2opts">
+          <button class="q-opt" data-val="deep">Deep focus, long blocks of flow</button>
+          <button class="q-opt" data-val="collab">Cross-functional, always in sync</button>
+          <button class="q-opt" data-val="fast">Fast iteration, bias for action</button>
+          <button class="q-opt" data-val="async">Async-first, document everything</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <div class="qr-label">Your match ✦</div>
+        <div class="qr-role" id="qrRole">—</div>
+        <div class="qr-desc" id="qrDesc">—</div>
+        <a href="#roles" class="quiz-btn">See matching roles →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROLES -->
+<div class="section" id="roles">
+  <div class="wrap">
+    <div class="sec-label sr">Currently hiring</div>
+    <h2 class="sec-title sr d1">Find your <span style="color:var(--orange)">role.</span></h2>
+    <p class="sec-body sr d2">We're building the future of customer engagement. Here's where you fit in.</p>
+    <div class="filter-bar sr d3" id="filterBar"></div>
+    <div class="roles-list" id="rolesList"></div>
+  </div>
+</div>
+
+<!-- CULTURE -->
+<div class="section" id="culture">
+  <div class="wrap">
+    <div class="sec-label sr">Life at CleverTap</div>
+    <h2 class="sec-title sr d1">The vibe is <span style="color:var(--lime)">real.</span></h2>
+    <div class="bento">
+      <div class="b-card wide sr d1">
+        <div class="b-ghost">700+</div>
+        <h3>700+ CTzens, 12 countries</h3>
+        <p>Mumbai. San Francisco. Singapore. Amsterdam. Different time zones, one mission.</p>
+        <div class="tag-cloud">
+          <span class="t-tag">🇮🇳 India</span><span class="t-tag">🇺🇸 USA</span><span class="t-tag">🇸🇬 Singapore</span><span class="t-tag">🇳🇱 Europe</span><span class="t-tag">🌍 +8 more</span>
+        </div>
+      </div>
+      <div class="b-card sr d2">
+        <div class="b-bignum" style="color:var(--orange)">4.2<span style="font-size:28px;letter-spacing:0">★</span></div>
+        <h3 style="margin-top:14px">Glassdoor Rating</h3>
+        <p>Our team loves working here. We'll let the reviews speak.</p>
+      </div>
+      <div class="b-card sr d1" style="border-color:rgba(212,255,0,.15);background:rgba(212,255,0,.02)">
+        <h3 style="color:var(--lime)">Zero micromanagement.</h3>
+        <p>We set the north star together, then trust you to chart the path. Your manager is a multiplier, not a gatekeeper.</p>
+      </div>
+      <div class="b-card sr d2">
+        <h3>Ship fast. Learn faster.</h3>
+        <p>Multiple deploys per day. You'll see your code live within weeks of your first day.</p>
+        <div class="tag-cloud" style="margin-top:14px"><span class="t-tag">2-week sprints</span><span class="t-tag">Async-first</span><span class="t-tag">Daily deploys</span></div>
+      </div>
+      <div class="b-card sr d3" style="border-color:rgba(139,92,246,.2);background:rgba(139,92,246,.03)">
+        <h3 style="color:var(--violet)">Diversity ≠ a checkbox.</h3>
+        <p>40%+ women in leadership. Active ERGs. Inclusive hiring we track obsessively.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-glow"></div>
+  <div class="sec-label sr" style="display:flex;justify-content:center">Ready?</div>
+  <h2 class="sec-title sr d1">Your next chapter<br>starts <span style="color:var(--lime)">here.</span></h2>
+  <p class="sec-body sr d2">No cover letters. We care about what you've built, not your GPA.</p>
+  <div class="cta-btns sr d3">
+    <a href="#roles" class="btn-mag solid" style="padding:18px 42px;font-size:15px" data-mag>Browse openings <span class="btn-icon">→</span></a>
+    <a href="#" class="btn-mag outline" style="padding:18px 36px;font-size:15px" data-mag>Reach out directly <span class="btn-icon">✉</span></a>
+  </div>
+</div>
+
+<footer>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <svg viewBox="0 0 160 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:20px;width:auto;opacity:0.45">
+      <path d="M19 2C10.7 2 4 8.7 4 17C4 25.3 10.7 32 19 32L19 28.5C12.7 28.5 7.5 23.3 7.5 17C7.5 10.7 12.7 5.5 19 5.5L19 2Z" fill="#E8423A"/>
+      <path d="M19 2L19 5.5C20.5 5.5 21.9 5.7 23.2 6.1L24.5 2.8C22.8 2.3 21 2 19 2Z" fill="#E8423A"/>
+      <path d="M19 32L19 28.5C20.5 28.5 21.9 28.3 23.2 27.9L24.5 31.2C22.8 31.7 21 32 19 32Z" fill="#E8423A"/>
+      <text x="34" y="25.5" font-family="'Bricolage Grotesque','Arial Black',sans-serif" font-weight="800" font-size="18.5" fill="#F2F2ED" letter-spacing="-0.2">CleverTap</text>
+    </svg>
+    <p>© 2025 CleverTap Inc. — Building the future of customer engagement.</p>
+  </div>
+  <div class="f-links">
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">LinkedIn</a><a href="#">Twitter</a>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'),trail=document.getElementById('cur-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){tx+=(mx-tx)*.11;ty+=(my-ty)*.11;trail.style.left=tx+'px';trail.style.top=ty+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.perk-card,.stat-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='7px';cur.style.height='7px';trail.style.width='58px';trail.style.height='58px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';trail.style.width='40px';trail.style.height='40px';});
+});
+
+/* ── PROGRESS BAR ── */
+const prog=document.getElementById('progress');
+window.addEventListener('scroll',()=>{prog.style.width=((window.scrollY/(document.body.scrollHeight-window.innerHeight))*100)+'%';});
+
+/* ── HERO CANVAS PARTICLE NETWORK ── */
+(function(){
+  const c=document.getElementById('heroCanvas'),ctx=c.getContext('2d');
+  let W,H,pts=[];
+  const resize=()=>{W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;};
+  resize(); window.addEventListener('resize',()=>{resize();init();});
+  const cols=['#FF4718','#D4FF00','#8B5CF6','#FF2D78','#00FFEE'];
+  const P=()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,col:cols[0|Math.random()*cols.length],a:Math.random()*.6+.15});
+  const init=()=>{pts=[];for(let i=0;i<170;i++)pts.push(P());};
+  init();
+  let hx=-999,hy=-999;
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();hx=e.clientX-r.left;hy=e.clientY-r.top;});
+  c.addEventListener('mouseleave',()=>{hx=-999;hy=-999;});
+  const draw=()=>{
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++){
+      const p=pts[i];
+      for(let j=i+1;j<pts.length;j++){
+        const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<115){ctx.save();ctx.globalAlpha=(1-d/115)*.1;ctx.strokeStyle='#fff';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();ctx.restore();}
+      }
+    }
+    pts.forEach(p=>{
+      const dx=p.x-hx,dy=p.y-hy,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<90){p.x+=dx/d*2;p.y+=dy/d*2;}
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.save();ctx.globalAlpha=p.a;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore();
+    });
+    requestAnimationFrame(draw);
+  };
+  draw();
+})();
+
+/* ── MARQUEE ── */
+const ticks=['Remote-Friendly','Real Ownership','Competitive Equity','Work at Scale','Async-First','Global Team','No Bureaucracy','Fast Growth','Mental Health Support','Open Feedback'];
+const ti=document.getElementById('tickerInner');
+ti.innerHTML=[...ticks,...ticks].map(t=>`<div class="tick-item"><span class="tick-sep">✦</span>${t}</div>`).join('');
+
+/* ── SCROLL REVEAL ── */
+const srObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.12});
+document.querySelectorAll('.sr').forEach(el=>srObs.observe(el));
+
+/* ── ANIMATED COUNTERS ── */
+const cntObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,tgt=+el.dataset.target;
+    let s=null;
+    const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1500,1);el.textContent=Math.round(p*tgt);if(p<1)requestAnimationFrame(step);else el.textContent=tgt;};
+    requestAnimationFrame(step);
+    cntObs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.count-num').forEach(el=>cntObs.observe(el));
+
+/* ── 3D TILT ── */
+document.querySelectorAll('[data-tilt]').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const {left,top,width,height}=c.getBoundingClientRect();
+    const rx=((e.clientY-top)/height-.5)*16,ry=(-((e.clientX-left)/width-.5))*16;
+    c.style.transition='none';
+    c.style.transform=`perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.04)`;
+  });
+  c.addEventListener('mouseleave',()=>{c.style.transition='transform .55s cubic-bezier(.16,1,.3,1)';c.style.transform='perspective(700px) rotateX(0) rotateY(0) scale(1)';});
+});
+
+/* ── MAGNETIC BUTTONS ── */
+document.querySelectorAll('[data-mag]').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const {left,top,width,height}=btn.getBoundingClientRect();
+    btn.style.transition='none';
+    btn.style.transform=`translate(${(e.clientX-left-width/2)*.28}px,${(e.clientY-top-height/2)*.28}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transition='transform .55s cubic-bezier(.16,1,.3,1)';btn.style.transform='translate(0,0)';});
+});
+
+/* ── ROLES ── */
+const rolesData=[
+  {title:'Senior Backend Engineer — Data Platform',dept:'Engineering',loc:'Mumbai / Remote',type:'Full-time',cat:'eng'},
+  {title:'Staff Frontend Engineer — Dashboard',dept:'Engineering',loc:'Bangalore / Hybrid',type:'Full-time',cat:'eng'},
+  {title:'ML Engineer — Personalization',dept:'Engineering',loc:'Remote',type:'Full-time',cat:'eng'},
+  {title:'iOS Engineer — Mobile SDK',dept:'Engineering',loc:'Remote / Mumbai',type:'Full-time',cat:'eng'},
+  {title:'Product Manager — AI Features',dept:'Product',loc:'Mumbai / San Francisco',type:'Full-time',cat:'product'},
+  {title:'Associate Product Manager',dept:'Product',loc:'Mumbai',type:'Full-time',cat:'product'},
+  {title:'Senior Product Designer',dept:'Design',loc:'Remote-first',type:'Full-time',cat:'design'},
+  {title:'Brand & Motion Designer',dept:'Design',loc:'Mumbai / Bangalore',type:'Full-time',cat:'design'},
+  {title:'Enterprise Account Executive — APAC',dept:'Sales',loc:'Singapore',type:'Full-time',cat:'gtm'},
+  {title:'Growth Marketing Manager',dept:'Marketing',loc:'Remote',type:'Full-time',cat:'gtm'},
+  {title:'Data Analyst — Customer Insights',dept:'Data',loc:'Mumbai / Hybrid',type:'Full-time',cat:'data'},
+  {title:'Analytics Engineer',dept:'Data',loc:'Remote',type:'Full-time',cat:'data'},
+];
+const filtersData=[{l:'All',v:'all'},{l:'Engineering',v:'eng'},{l:'Product',v:'product'},{l:'Design',v:'design'},{l:'GTM',v:'gtm'},{l:'Data',v:'data'}];
+const fb=document.getElementById('filterBar');
+filtersData.forEach(f=>{
+  const btn=document.createElement('button');
+  btn.className='f-btn'+(f.v==='all'?' on':'');btn.textContent=f.l;
+  btn.onclick=()=>{document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderRoles(f.v);};
+  fb.appendChild(btn);
+});
+function renderRoles(filter){
+  const list=document.getElementById('rolesList');
+  const data=filter==='all'?rolesData:rolesData.filter(r=>r.cat===filter);
+  list.innerHTML=data.map((r,i)=>`<a href="#" class="role-row" style="animation-delay:${i*.05}s"><div><div class="role-t">${r.title}</div><div class="role-chips"><span class="chip chip-dept">${r.dept}</span><span class="chip chip-loc">📍 ${r.loc}</span><span class="chip chip-type">${r.type}</span></div></div><div class="role-arr">→</div></a>`).join('');
+}
+renderRoles('all');
+
+/* ── QUIZ ── */
+const matchMap={
+  eng:{role:'Engineering Team',desc:'You\'ll solve distributed systems challenges at 17Bn+ events/day scale and ship code that touches billions of users.'},
+  design:{role:'Design Team',desc:'You\'ll craft experiences for 2000+ enterprise customers and define the visual language of a global platform.'},
+  product:{role:'Product Team',desc:'You\'ll own the roadmap for features used by Fortune 500s and define what CleverTap becomes next.'},
+  gtm:{role:'GTM / Sales & Marketing',desc:'You\'ll connect a world-class product to global brands and build campaigns that drive serious pipeline.'},
+  data:{role:'Data & Analytics Team',desc:'You\'ll mine signal from billions of events and build models that power personalization at scale.'},
+};
+let q1val=null;
+document.querySelectorAll('#q1opts .q-opt').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('#q1opts .q-opt').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected'); q1val=btn.dataset.val;
+    document.getElementById('step1').style.background='var(--lime)';
+    document.getElementById('step2').style.background='var(--orange)';
+    setTimeout(()=>{document.getElementById('q1Block').style.display='none';document.getElementById('q2Block').style.display='block';},280);
+  };
+});
+document.querySelectorAll('#q2opts .q-opt').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('#q2opts .q-opt').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const m=matchMap[q1val]||matchMap['eng'];
+    document.getElementById('qrRole').textContent=m.role;
+    document.getElementById('qrDesc').textContent=m.desc;
+    document.getElementById('q2Block').style.display='none';
+    document.getElementById('quizResult').classList.add('show');
+  };
+});
+</script>
+</body>
+</html>
